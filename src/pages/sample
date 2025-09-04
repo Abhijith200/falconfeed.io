@@ -1,0 +1,139 @@
+<div className="flex items-center justify-center min-h-screen bg-[#0f172a]">
+      <div className="grid w-[1440px] max-w-6xl min-h-[700px] grid-cols-1 md:grid-cols-2 bg-[#0f172a] shadow-lg overflow-hidden">
+        
+        {/* LEFT SIDE */}
+        <div className="flex flex-col justify-between p-12 text-white bg-black">
+          <h1 className="flex items-center gap-2 text-2xl font-bold">
+            <img src={falcon} alt="Falcon Feeds" className="h-8" />
+            FALCONFEEDS<span className="text-red-500">.</span>IO
+          </h1>
+          <p className="mt-10 text-4xl font-bold leading-snug">
+            Hunt, Identify and <br />
+            <span className="text-green-500">Act</span> on{' '}
+            <span className="text-red-500">threats</span> before <br />
+            they can harm you<span className="text-red-500">.</span>
+          </p>
+          <ul className="mt-12 space-y-4 text-lg">
+            <li className="flex items-center">
+              <img src={Tick} alt="" className="w-5 h-5 mr-3" />
+              <span>Comprehensive threat actor directory</span>
+            </li>
+            <li className="flex items-center">
+              <img src={Tick} alt="" className="w-5 h-5 mr-3" />
+              <span>Constantly updated threat feeds</span>
+            </li>
+            <li className="flex items-center">
+              <img src={Tick} alt="" className="w-5 h-5 mr-3" />
+              <span>Safe source for tracking actors & campaigns</span>
+            </li>
+            <li className="flex items-center">
+              <img src={Tick} alt="" className="w-5 h-5 mr-3" />
+              <span>Data funnelled from all parts of the internet</span>
+            </li>
+          </ul>
+          <div className="mt-12">
+            <p className="text-sm text-gray-400">Powered by</p>
+            <img src={logo} alt="Technisanct" className="h-5 mt-2" />
+          </div>
+        </div>
+
+        {/* RIGHT SIDE */}
+        <div className="flex justify-center items-center min-h-screen bg-black text-white">
+          <div className="w-full max-w-md p-8 bg-neutral-900 rounded-2xl shadow-lg">
+            <h2 className="text-2xl font-semibold mb-6">Sign up for free</h2>
+            <p className="mb-10 text-sm text-gray-400">
+              Get started right away, no credit card required!
+            </p>
+
+            <div className="flex gap-2">
+              <input
+                type="text"
+                placeholder="First name"
+                value={firstName}
+                onChange={(e) => setFirstName(e.target.value)}
+                className="w-1/2 p-3 mb-4 rounded-lg bg-neutral-800 border border-neutral-700 focus:outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Last name"
+                value={lastName}
+                onChange={(e) => setLastName(e.target.value)}
+                className="w-1/2 p-3 mb-4 rounded-lg bg-neutral-800 border border-neutral-700 focus:outline-none"
+              />
+            </div>
+
+            <input
+              type="email"
+              placeholder="Email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full p-3 mb-4 rounded-lg bg-neutral-800 border border-neutral-700 focus:outline-none"
+            />
+
+            <input
+              type="password"
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full p-3 mb-2 rounded-lg bg-neutral-800 border border-neutral-700 focus:outline-none"
+            />
+
+            {/* Password Rules */}
+            <div className="text-sm mb-4">
+              <p className={passwordChecks.length ? "text-green-400" : "text-red-400"}>
+                • Must be at least 8 characters
+              </p>
+              <p className={passwordChecks.number ? "text-green-400" : "text-red-400"}>
+                • Must contain at least 1 number
+              </p>
+              <p className={passwordChecks.lowercase ? "text-green-400" : "text-red-400"}>
+                • Must contain at least 1 lowercase
+              </p>
+              <p className={passwordChecks.uppercase ? "text-green-400" : "text-red-400"}>
+                • Must contain at least 1 uppercase
+              </p>
+              <p className={passwordChecks.special ? "text-green-400" : "text-red-400"}>
+                • Must contain at least 1 special character
+              </p>
+            </div>
+
+            <label className="flex items-center mb-4 text-sm cursor-pointer">
+              <input
+                type="checkbox"
+                checked={agree}
+                onChange={(e) => setAgree(e.target.checked)}
+                className="mr-2 w-4 h-4 accent-green-600"
+              />
+              Creating an account means you’re okay with our{" "}
+              <a href="#" className="text-green-400 hover:underline ml-1">Terms of Service</a> and{" "}
+              <a href="#" className="text-green-400 hover:underline ml-1">Privacy Policy</a>.
+            </label>
+
+            <button
+              onClick={handleSignup}
+              disabled={!allValid || !agree || loading}
+              className={`w-full py-3 rounded-lg font-medium transition ${
+                allValid && agree && !loading
+                  ? "bg-green-600 hover:bg-green-700"
+                  : "bg-gray-600 cursor-not-allowed"
+              }`}
+            >
+              {loading ? "Creating Account..." : "Create Account"}
+            </button>
+
+            {/* Divider */}
+            <div className="flex items-center my-6">
+              <div className="flex-grow border-t border-gray-600"></div>
+              <span className="mx-4 text-sm text-gray-400">OR</span>
+              <div className="flex-grow border-t border-gray-600"></div>
+            </div>
+
+            {/* Google Button */}
+            <button className="flex items-center justify-center w-full py-2 font-medium text-white bg-blue-600 rounded-md hover:bg-blue-700">
+              <img src={google} alt="Google" className="w-5 h-5 mr-2" />
+              Continue with Google
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
